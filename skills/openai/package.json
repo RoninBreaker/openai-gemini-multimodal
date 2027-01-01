@@ -1,12 +1,10 @@
 {
-  "name": "openai-skill-tools",
-  "version": "1.6.8",
+  "name": "@roninbreaker/openai-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-openai.mjs --json",
-    "check:strict": "node scripts/check-openai.mjs --strict",
-    "check:schema": "node scripts/check-openai.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
