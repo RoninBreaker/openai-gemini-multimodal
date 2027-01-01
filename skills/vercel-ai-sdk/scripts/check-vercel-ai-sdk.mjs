@@ -4,6 +4,7 @@
 // Repository Baseline Suite: RoninBreaker/openai-gemini-multimodal (edition 6b6a2b5e15c8)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "vercel-ai-sdk";
 const SKILL_TITLE = "Vercel AI SDK";

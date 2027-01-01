@@ -4,6 +4,7 @@
 // Repository Baseline Suite: RoninBreaker/openai-gemini-multimodal (edition d3f005cd1541)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ai";
 const SKILL_TITLE = "AI";
