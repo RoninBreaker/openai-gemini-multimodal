@@ -11,6 +11,16 @@ metadata:
 
 Production Vercel AI SDK server architecture covering provider-agnostic `streamText` streaming, Zod-validated `tool()` handlers, bounded `stepCountIs` agent loops, abort propagation, and usage telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-vercel-ai-sdk.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json || node "$HOME/.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs" --json || node "%USERPROFILE%/.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs" --json || node .claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json || node .cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, `.claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, `.cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs` and global `-g` installs at `~/.agents/skills/vercel-ai-sdk/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Bounding multi-step tool-calling loops cleanly with `stopWhen: stepCountIs(n)` and `onStepFinish` telemetry
 - Propagating inbound HTTP `request.signal` and `AbortSignal.timeout` deadlines into `streamText` executions
 - Validating inbound message arrays and tool `inputSchema` definitions with strict Zod contracts on the server
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-vercel-ai-sdk.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json || node .claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json || node .cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, `.claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, or `.cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`.)*
 
 ## Architecture & Implementation Rules
 
