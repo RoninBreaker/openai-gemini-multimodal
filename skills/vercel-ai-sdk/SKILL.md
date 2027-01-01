@@ -16,10 +16,10 @@ Production Vercel AI SDK server architecture covering provider-agnostic `streamT
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-vercel-ai-sdk.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json || node "$HOME/.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs" --json || node "%USERPROFILE%/.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs" --json || node .claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json || node .cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
+node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, `.claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, `.cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs` and global `-g` installs at `~/.agents/skills/vercel-ai-sdk/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json` or `node .cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-vercel-ai-sdk.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
