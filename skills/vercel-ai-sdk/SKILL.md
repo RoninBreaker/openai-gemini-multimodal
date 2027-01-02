@@ -145,27 +145,27 @@ export function createOpsStreamHandler(
 
 ## Vercel AI SDK Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Vercel AI SDK modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.tsx` files, and Vercel AI SDK architectural gates (`inboundRoleAllowlistZodSchema`, `streamTextStepCountAndComposedAbort`, `typedToolSchemaAndMaskedStreamError`, `noClientSystemRolePassThroughHygiene`) before modifying files:
+When implementing, refactoring, or auditing Vercel AI SDK modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.tsx` files, and Vercel AI SDK architectural gates (`inboundRoleAllowlistZodSchema`, `streamTextStepCountAndComposedAbort`, `typedToolSchemaAndMaskedStreamError`, `noClientSystemRolePassThroughHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/vercel-ai-sdk` or `.claude/skills/vercel-ai-sdk`, run the corresponding `scripts/check-vercel-ai-sdk.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/vercel-ai-sdk`, `.claude/skills/vercel-ai-sdk`, `.windsurf/skills/vercel-ai-sdk`, or `skills/vercel-ai-sdk`, replace `.agents/skills/vercel-ai-sdk` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`vercelAiSdkPackagesReady`, `targetFilesFound`, `inboundRoleAllowlistZodSchema`, `streamTextStepCountAndComposedAbort`, `typedToolSchemaAndMaskedStreamError`, `noClientSystemRolePassThroughHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`vercelAiSdkPackagesReady`, `targetFilesFound`, `inboundRoleAllowlistZodSchema`, `streamTextStepCountAndComposedAbort`, `typedToolSchemaAndMaskedStreamError`, `noClientSystemRolePassThroughHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `vercelAiSdkPackagesReady`, `targetFilesFound`, `inboundRoleAllowlistZodSchema`, `streamTextStepCountAndComposedAbort`, `typedToolSchemaAndMaskedStreamError`, or `noClientSystemRolePassThroughHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Vercel AI SDK manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect Vercel AI SDK `streamText` handlers, Zod `inputSchema` tool contracts, `stepCountIs` limits, and `AbortSignal` wiring before editing. Run `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Vercel AI SDK `streamText` handlers, Zod `inputSchema` tool contracts, `stepCountIs` limits, and `AbortSignal` wiring before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
