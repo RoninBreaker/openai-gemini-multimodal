@@ -1,6 +1,6 @@
 ---
 name: vercel-ai-sdk
-description: "Production Vercel AI SDK server architecture covering provider-agnostic `streamText` streaming, Zod-validated `tool()` handlers, bounded `stepCountIs` agent loops, abort propagation, and usage telemetry."
+description: "Production Vercel AI SDK server architecture covering provider-agnostic `streamText` streaming, Zod-validated `tool()` handlers, bounded `stepCountIs` agent loops, abort propagation, and usage telemetry (run `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "LLM SDKs & Frameworks"
