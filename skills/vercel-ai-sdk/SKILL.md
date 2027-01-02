@@ -4,7 +4,7 @@ description: "Production Vercel AI SDK server architecture covering provider-agn
 license: MIT
 metadata:
   category: "LLM SDKs & Frameworks"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Vercel AI SDK
