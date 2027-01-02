@@ -1,6 +1,6 @@
 ---
 name: vercel-ai-sdk
-description: "Production Vercel AI SDK server architecture covering provider-agnostic `streamText` streaming, Zod-validated `tool()` handlers, bounded `stepCountIs` agent loops, abort propagation, and usage telemetry."
+description: "Production Vercel AI SDK server architecture covering provider-agnostic `streamText` streaming, Zod-validated `tool()` handlers, bounded `stepCountIs` agent loops, abort propagation, and usage telemetry. Includes bundled read-only workspace baseline inspector (`node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json`)."
 license: MIT
 metadata:
   category: "LLM SDKs & Frameworks"
@@ -11,7 +11,7 @@ metadata:
 
 Production Vercel AI SDK server architecture covering provider-agnostic `streamText` streaming, Zod-validated `tool()` handlers, bounded `stepCountIs` agent loops, abort propagation, and usage telemetry.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add RoninBreaker/openai-gemini-multimodal@vercel-ai-sdk -y && node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, `.cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`, or `.claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json` (or `node .cursor/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json` / `node .claude/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/vercel-ai-sdk/scripts/check-vercel-ai-sdk.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
